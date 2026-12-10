@@ -1,0 +1,39 @@
+
+# Visual Studio
+.vs/
+*.vsidx
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# .NET
+[Bb]in/
+[Oo]bj/
+TestResults/
+artifacts/
+
+# Angular
+node_modules/
+dist/
+.angular/
+coverage/
+
+# IDE
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+!.env.example
+secrets.json
+appsettings.Local.json
+*.pfx
+
+# Logs
+*.log
+
+# Windows
+Thumbs.db
+Desktop.ini
