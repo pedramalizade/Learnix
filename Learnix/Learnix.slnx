@@ -1,3 +1,6 @@
 <Solution>
+  <Folder Name="/Shared/">
+    <Project Path="LearnixWithDDD.Shared.Abstraction/LearnixWithDDD.Shared.Abstraction.csproj" Id="f47142cb-a507-48fc-bc26-f0900a33af95" />
+  </Folder>
   <Project Path="Learnix.Domain/Learnix.Domain.csproj" />
 </Solution>

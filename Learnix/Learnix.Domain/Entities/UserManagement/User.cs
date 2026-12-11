@@ -7,6 +7,7 @@
         public string PasswordHash { get; set; }
         public string Email { get; set; }
         public bool IsConfirmed { get; set; }
+
         public List<UserRole> UserRoles { get; set; }
     }
 }

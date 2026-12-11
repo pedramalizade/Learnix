@@ -6,6 +6,7 @@
         public string Title { get; set; }
         public string Content { get; set; }
         public Guid CourseCatalogId { get; set; }
+
         public CourseCatalog CourseCatalog { get; set; }
     }
 }
