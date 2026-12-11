@@ -1,4 +1,6 @@
-﻿namespace Learnix.Domain.ValueObjects
+﻿using Learnix.Domain.Exceptions.CourseManagementExceptions;
+
+namespace Learnix.Domain.ValueObjects
 {
     public record Title
     {
