@@ -1,11 +1,22 @@
-﻿namespace Learnix.Domain.Entities.CourseManagenemt
-{
-    public class Instructor
-    {
-        public Guid Id { get; set; }
-        public string FullName { get; set; }
-        public string Bio { get; set; }
+﻿using Learnix.Domain.Primitives;
+using Learnix.Domain.ValueObjects;
 
-        public List<Course> Courses { get; set; }
+namespace Learnix.Domain.Entities.CourseManagenemt
+{
+    public class Instructor : BaseEntity
+    {
+        private FullName _fullName;
+        private BioGraphy _bio;
+        private LinkedList<Course> _courses;
+
+        internal Instructor(BaseId id, FullName fullName, BioGraphy bio) : base(id)
+        {
+            _fullName = fullName;
+            _bio = bio;
+        }
+        public Instructor(BaseId id) : base(id)
+        {
+
+        }
     }
 }

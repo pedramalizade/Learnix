@@ -1,13 +1,24 @@
-﻿namespace Learnix.Domain.Entities.CourseManagenemt
-{
-    public class CourseCatalog
-    {
-        public Guid Id { get; set; }
-        public string Title { get; set; }
-        public string Description { get; set; }
-        public Guid CourseId { get; set; }
+﻿using Learnix.Domain.Primitives;
+using Learnix.Domain.ValueObjects;
 
-        public Course Course { get; set; }
-        public List<Lesson> Lessons{ get; set; }
+namespace Learnix.Domain.Entities.CourseManagenemt
+{
+    public class CourseCatalog : BaseEntity
+    {
+        private Title _title;
+        private Description _description;
+        private BaseId _courseId;
+        private LinkedList<Lesson> _lessons;
+
+        internal CourseCatalog(BaseId id, Title title, Description description, BaseId courseId) : base(id)
+        {
+            _title = title;
+            _description = description;
+            _courseId = courseId;
+        }
+        public CourseCatalog(BaseId id) : base(id)
+        {
+
+        }
     }
 }
