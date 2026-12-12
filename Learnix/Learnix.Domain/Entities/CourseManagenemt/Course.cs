@@ -1,16 +1,31 @@
-﻿namespace Learnix.Domain.Entities.CourseManagenemt
-{
-    public class Course
-    {
-        public Guid Id { get; set; }
-        public string Title { get; set; }
-        public string Description { get; set; }
-        public bool IsFree { get; set; }
-        public decimal Price { get; set; }
-        public Guid InstructorId { get; set; }
+﻿using Learnix.Domain.Primitives;
+using Learnix.Domain.ValueObjects;
 
-        public Instructor Instructor { get; set; }
-        public List<CourseAttendee> CourseAttendees { get; set; }
-        public List<CourseCatalog> CourseCatalogs { get; set; }
+namespace Learnix.Domain.Entities.CourseManagenemt
+{
+    public class Course : BaseEntity
+    {
+        private Title _title;
+        private Description _description;
+        private bool _isFree;
+        private Price _price;
+        private BaseId _instructorId;
+
+        private LinkedList<CourseAttendee> _courseAttendees;
+        private LinkedList<CourseCatalog> _courseCatalogs;
+
+        internal Course(BaseId id, Title title, Description description, bool isFree, Price price, BaseId instructorId) : base(id)
+        {
+            _title = title;
+            _description = description;
+            _isFree = isFree;
+            _price = price;
+            _instructorId = instructorId;
+        }
+
+        public Course(BaseId id) : base(id)
+        {
+
+        }
     }
 }
