@@ -18,5 +18,11 @@ namespace Learnix.Domain.Entities.CourseManagenemt
         {
 
         }
+
+        // Activity مجاز
+        public void UpdateFullName(FullName fullName)
+        {
+            _fullName = fullName;
+        }
     }
 }

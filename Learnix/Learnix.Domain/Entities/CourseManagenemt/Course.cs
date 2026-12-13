@@ -31,6 +31,7 @@ namespace Learnix.Domain.Entities.CourseManagenemt
 
         }
 
+        // Course Attendee
         public void AddCourseAttendee(CourseAttendee courseAttendee)
         {
             var attendeeExists = _courseAttendees.Any(x => x.Id == courseAttendee.Id);
@@ -55,6 +56,33 @@ namespace Learnix.Domain.Entities.CourseManagenemt
                 throw new CourseAttendeeNotFoundException();
             }
             return attendee;
+        }
+
+        // Course Catalog
+        public void AddCourseCatalog(CourseCatalog courseCatalog)
+        {
+            var catalogExists = _courseCatalogs.Any(x => x.Id == courseCatalog.Id);
+            if (catalogExists)
+            {
+                throw new CourseCatalogsAlreadyExistsException();
+            }
+            _courseCatalogs.AddLast(courseCatalog);
+        }
+
+        public void RemoveCourseCatalog(BaseId id)
+        {
+            var catalog = GetCatalog(id);
+            _courseCatalogs.Remove(catalog);
+        }
+
+        private CourseCatalog GetCatalog(BaseId id)
+        {
+            var catalog = _courseCatalogs.SingleOrDefault(x => x.Id == id);
+            if (catalog == null)
+            {
+                throw new CourseCatalogsNotFoundException();
+            }
+            return catalog;
         }
     }
 }
