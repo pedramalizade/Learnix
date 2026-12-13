@@ -1,4 +1,5 @@
-﻿using Learnix.Domain.Primitives;
+﻿using Learnix.Domain.Exceptions.CourseManagementExceptions;
+using Learnix.Domain.Primitives;
 using Learnix.Domain.ValueObjects;
 using LearnixWithDDD.Shared.Abstraction.Domain;
 
@@ -27,7 +28,33 @@ namespace Learnix.Domain.Entities.CourseManagenemt
 
         public Course()
         {
-            
+
+        }
+
+        public void AddCourseAttendee(CourseAttendee courseAttendee)
+        {
+            var attendeeExists = _courseAttendees.Any(x => x.Id == courseAttendee.Id);
+            if (attendeeExists)
+            {
+                throw new CourseAttendeeAlreadyExistsException();
+            }
+            _courseAttendees.AddLast(courseAttendee);
+        }
+
+        public void RemoveCourseAttendee(BaseId id)
+        {
+            var attendee = GetAttendee(id);
+            _courseAttendees.Remove(attendee);
+        }
+
+        private CourseAttendee GetAttendee(BaseId id)
+        {
+            var attendee = _courseAttendees.SingleOrDefault(x => x.Id == id);
+            if (attendee == null)
+            {
+                throw new CourseAttendeeNotFoundException();
+            }
+            return attendee;
         }
     }
 }
