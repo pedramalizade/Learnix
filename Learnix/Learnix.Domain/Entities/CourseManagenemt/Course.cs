@@ -1,4 +1,5 @@
-﻿using Learnix.Domain.Exceptions.CourseManagementExceptions;
+﻿using Learnix.Domain.DomainEvents;
+using Learnix.Domain.Exceptions.CourseManagementExceptions;
 using Learnix.Domain.Primitives;
 using Learnix.Domain.ValueObjects;
 using LearnixWithDDD.Shared.Abstraction.Domain;
@@ -24,6 +25,7 @@ namespace Learnix.Domain.Entities.CourseManagenemt
             _isFree = isFree;
             _price = price;
             _instructorId = instructorId;
+            RaiseDomainEvent(new NewCourseCreatedEvent(this));
         }
 
         public Course()
@@ -40,6 +42,7 @@ namespace Learnix.Domain.Entities.CourseManagenemt
                 throw new CourseAttendeeAlreadyExistsException();
             }
             _courseAttendees.AddLast(courseAttendee);
+            RaiseDomainEvent(new CourseAttendeeAddedEvent(this, courseAttendee));
         }
 
         public void RemoveCourseAttendee(BaseId id)

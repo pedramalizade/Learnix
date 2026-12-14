@@ -1,9 +1,10 @@
-﻿using Learnix.Domain.Primitives;
+﻿using Learnix.Domain.DomainEvents;
 using Learnix.Domain.ValueObjects;
+using LearnixWithDDD.Shared.Abstraction.Domain;
 
 namespace Learnix.Domain.Entities.UserManagement
 {
-    public class User : BaseEntity
+    public class User : AggregateRoot<BaseId>
     {
         private UserName _userName;
         private Password _password;
@@ -11,14 +12,16 @@ namespace Learnix.Domain.Entities.UserManagement
         private bool _isConfirmed;
         private LinkedList<UserRole> _userRoles;
 
-        internal User(BaseId id, UserName userName, Password password, Email email, bool isConfirmed) : base(id)
+        internal User(BaseId id, UserName userName, Password password, Email email, bool isConfirmed)
         {
+            Id = id;
             _userName = userName;
             _password = password;
             _email = email;
             _isConfirmed = isConfirmed;
+            RaiseDomainEvent(new UserRegisteredEvent(this));
         }
-        public User(BaseId id) : base(id)
+        public User()
         {
 
         }
