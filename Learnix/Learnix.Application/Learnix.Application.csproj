@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="Commands\Course\Handlers\" />
+    <Folder Include="Commands\User\Handlers\" />
+    <Folder Include="DomainEvents\" />
+    <Folder Include="Exceptions\" />
+    <Folder Include="Dtos\" />
+    <Folder Include="Queries\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Learnix.Domain\Learnix.Domain.csproj" />
+    <ProjectReference Include="..\LearnixWithDDD.Shared.Abstraction\LearnixWithDDD.Shared.Abstraction.csproj" />
+  </ItemGroup>
+
+</Project>
