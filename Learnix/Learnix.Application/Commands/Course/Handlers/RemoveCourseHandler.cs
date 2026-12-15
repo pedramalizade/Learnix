@@ -1,12 +1,27 @@
-﻿using LearnixWithDDD.Shared.Abstraction.Commands;
+﻿using Learnix.Application.Exceptions;
+using Learnix.Domain.Repositories.CourseManagement;
+using LearnixWithDDD.Shared.Abstraction.Commands;
 
 namespace Learnix.Application.Commands.Course.Handlers
 {
     public class RemoveCourseHandler : ICommandHandler<RemoveCourse>
     {
-        public Task HandleAsync(RemoveCourse command)
+        private readonly ICourseRepository _courseRepository;
+
+        public RemoveCourseHandler(ICourseRepository courseRepository)
         {
-            throw new NotImplementedException();
+            _courseRepository = courseRepository;
+        }
+
+        public async Task HandleAsync(RemoveCourse command)
+        {
+            var course = await _courseRepository.GetAsync(command.id);
+            if (course == null)
+            {
+                throw new CourseNotFoundException();
+            }
+
+            await _courseRepository.RemoveAsync(course);
         }
     }
 }
