@@ -4,4 +4,5 @@
   </Folder>
   <Project Path="Learnix.Application/Learnix.Application.csproj" Id="20713b84-e979-4c37-9ca6-6d1cbe95667a" />
   <Project Path="Learnix.Domain/Learnix.Domain.csproj" />
+  <Project Path="Learnix.Infrastructure/Learnix.Infrastructure.csproj" Id="5f8d5a96-0d22-4e11-8f10-c1f254928238" />
 </Solution>
