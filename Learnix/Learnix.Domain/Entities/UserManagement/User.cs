@@ -1,4 +1,5 @@
 ﻿using Learnix.Domain.DomainEvents;
+using Learnix.Domain.Entities.CourseManagenemt;
 using Learnix.Domain.ValueObjects;
 using LearnixWithDDD.Shared.Abstraction.Domain;
 
@@ -11,6 +12,7 @@ namespace Learnix.Domain.Entities.UserManagement
         private Email _email;
         private bool _isConfirmed;
         private LinkedList<UserRole> _userRoles;
+        private LinkedList<CourseAttendee> _courseAttendees;
 
         internal User(BaseId id, UserName userName, Password password, Email email, bool isConfirmed)
         {
