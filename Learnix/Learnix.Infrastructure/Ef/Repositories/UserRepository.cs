@@ -1,34 +1,46 @@
 ﻿using Learnix.Domain.Entities.UserManagement;
 using Learnix.Domain.Repositories.UserManagement;
 using Learnix.Domain.ValueObjects;
+using Learnix.Infrastructure.Ef.Context;
+using Microsoft.EntityFrameworkCore;
 
 namespace Learnix.Infrastructure.Ef.Repositories
 {
     public class UserRepository : IUserRepository
     {
-        public Task AddAsync(User entity)
+        private readonly WriteDbContext _context;
+
+        public UserRepository(WriteDbContext context)
         {
-            throw new NotImplementedException();
+            _context = context;
         }
 
-        public Task<IReadOnlyList<User>> GetAll()
+        public async Task AddAsync(User entity)
         {
-            throw new NotImplementedException();
+            await _context.Users.AddAsync(entity);
+            await _context.SaveChangesAsync();
         }
 
-        public Task<User> GetAsync(BaseId id)
+        public async Task<IReadOnlyList<User>> GetAll()
         {
-            throw new NotImplementedException();
+            return await _context.Users.Include("_userRoles").ToListAsync();
         }
 
-        public Task RemoveAsync(User entity)
+        public async Task<User> GetAsync(BaseId id)
         {
-            throw new NotImplementedException();
+            return await _context.Users.SingleOrDefaultAsync(u => u.Id == id);
         }
 
-        public Task UpdateAsync(User entity)
+        public async Task RemoveAsync(User entity)
         {
-            throw new NotImplementedException();
+            _context.Users.Remove(entity);
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task UpdateAsync(User entity)
+        {
+            _context.Users.Update(entity);
+            await _context.SaveChangesAsync();
         }
     }
 }

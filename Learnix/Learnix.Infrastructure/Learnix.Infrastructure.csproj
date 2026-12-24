@@ -16,6 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Learnix.Application\Learnix.Application.csproj" />
     <ProjectReference Include="..\Learnix.Domain\Learnix.Domain.csproj" />
   </ItemGroup>
 

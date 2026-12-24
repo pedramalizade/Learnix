@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Learnix.Infrastructure.Ef.Context
 {
-    internal sealed class WriteDbContext : DbContext
+    public sealed class WriteDbContext : DbContext
     {
         #region Course Management DbSet
         public DbSet<Course> Courses { get; set; }

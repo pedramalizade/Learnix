@@ -1,34 +1,46 @@
 ﻿using Learnix.Domain.Entities.CourseManagenemt;
 using Learnix.Domain.Repositories.CourseManagement;
 using Learnix.Domain.ValueObjects;
+using Learnix.Infrastructure.Ef.Context;
+using Microsoft.EntityFrameworkCore;
 
 namespace Learnix.Infrastructure.Ef.Repositories
 {
     public class CourseRepository : ICourseRepository
     {
-        public Task AddAsync(Course entity)
+        private readonly WriteDbContext _context;
+
+        public CourseRepository(WriteDbContext context)
         {
-            throw new NotImplementedException();
+            _context = context;
         }
 
-        public Task<IReadOnlyList<Course>> GetAll()
+        public async Task AddAsync(Course entity)
         {
-            throw new NotImplementedException();
+            await _context.Courses.AddAsync(entity);
+            await _context.SaveChangesAsync();
         }
 
-        public Task<Course> GetAsync(BaseId id)
+        public async Task<IReadOnlyList<Course>> GetAll()
         {
-            throw new NotImplementedException();
+            return await _context.Courses.Include("_courseAttendees").ToListAsync();
         }
 
-        public Task RemoveAsync(Course entity)
+        public async Task<Course> GetAsync(BaseId id)
         {
-            throw new NotImplementedException();
+            return await _context.Courses.SingleOrDefaultAsync(u => u.Id == id);
         }
 
-        public Task UpdateAsync(Course entity)
+        public async Task RemoveAsync(Course entity)
         {
-            throw new NotImplementedException();
+            _context.Courses.Remove(entity);
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task UpdateAsync(Course entity)
+        {
+            _context.Courses.Update(entity);
+            await _context.SaveChangesAsync();
         }
     }
 }
