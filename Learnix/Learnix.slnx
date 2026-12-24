@@ -2,6 +2,7 @@
   <Folder Name="/Shared/">
     <Project Path="LearnixWithDDD.Shared.Abstraction/LearnixWithDDD.Shared.Abstraction.csproj" Id="f47142cb-a507-48fc-bc26-f0900a33af95" />
   </Folder>
+  <Project Path="Learnix.API/Learnix.API.csproj" Id="3c773295-fc1f-4f7a-a1e2-b7aee3c12a34" />
   <Project Path="Learnix.Application/Learnix.Application.csproj" Id="20713b84-e979-4c37-9ca6-6d1cbe95667a" />
   <Project Path="Learnix.Domain/Learnix.Domain.csproj" />
   <Project Path="Learnix.Infrastructure/Learnix.Infrastructure.csproj" Id="5f8d5a96-0d22-4e11-8f10-c1f254928238" />
