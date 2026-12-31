@@ -1,4 +1,4 @@
-﻿namespace Learnix.Infrastructure.Ef.Models.CourseManagement
+﻿namespace Learnix.Application.Models.CourseManagement
 {
     public class LessonReadModel : BaseReadModel
     {

@@ -1,4 +1,4 @@
-﻿using Learnix.Infrastructure.Ef.Models.UserManagement;
+﻿using Learnix.Application.Models.UserManagement;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

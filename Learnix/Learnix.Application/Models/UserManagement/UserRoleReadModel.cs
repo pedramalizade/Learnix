@@ -1,4 +1,4 @@
-﻿namespace Learnix.Infrastructure.Ef.Models.UserManagement
+﻿namespace Learnix.Application.Models.UserManagement
 {
     public class UserRoleReadModel
     {

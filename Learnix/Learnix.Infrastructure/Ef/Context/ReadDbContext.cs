@@ -1,7 +1,7 @@
-﻿using Learnix.Infrastructure.Ef.Configs.ReadConfigs;
-using Learnix.Infrastructure.Ef.Models.CourseManagement;
-using Learnix.Infrastructure.Ef.Models.PaymentManagement;
-using Learnix.Infrastructure.Ef.Models.UserManagement;
+﻿using Learnix.Application.Models.CourseManagement;
+using Learnix.Application.Models.PaymentManagement;
+using Learnix.Application.Models.UserManagement;
+using Learnix.Infrastructure.Ef.Configs.ReadConfigs;
 using Microsoft.EntityFrameworkCore;
 
 namespace Learnix.Infrastructure.Ef.Context

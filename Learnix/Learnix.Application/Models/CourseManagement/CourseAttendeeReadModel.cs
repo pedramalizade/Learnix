@@ -1,6 +1,6 @@
-﻿using Learnix.Infrastructure.Ef.Models.UserManagement;
+﻿using Learnix.Application.Models.UserManagement;
 
-namespace Learnix.Infrastructure.Ef.Models.CourseManagement
+namespace Learnix.Application.Models.CourseManagement
 {
     public class CourseAttendeeReadModel : BaseReadModel
     {

@@ -1,4 +1,4 @@
-﻿using Learnix.Infrastructure.Ef.Models.PaymentManagement;
+﻿using Learnix.Application.Models.PaymentManagement;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

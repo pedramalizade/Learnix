@@ -1,6 +1,6 @@
-﻿using Learnix.Infrastructure.Ef.Models.PaymentManagement;
+﻿using Learnix.Application.Models.PaymentManagement;
 
-namespace Learnix.Infrastructure.Ef.Models.CourseManagement
+namespace Learnix.Application.Models.CourseManagement
 {
     public class CourseReadModel : BaseReadModel
     {

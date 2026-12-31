@@ -1,4 +1,4 @@
-﻿using Learnix.Infrastructure.Ef.Models.CourseManagement;
+﻿using Learnix.Application.Models.CourseManagement;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
