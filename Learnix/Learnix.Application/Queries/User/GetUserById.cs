@@ -5,5 +5,6 @@ namespace Learnix.Application.Queries.User
 {
     public class GetUserById : IQuery<UserDto>
     {
+        public Guid Id { get; set; }
     }
 }

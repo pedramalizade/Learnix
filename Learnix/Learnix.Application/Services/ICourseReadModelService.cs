@@ -1,7 +1,12 @@
-﻿namespace Learnix.Application.Services
+﻿using Learnix.Application.Models.CourseManagement;
+
+namespace Learnix.Application.Services
 {
     public interface ICourseReadModelService
     {
-        Task<bool> IsExistByName(string courseName);
+        Task<bool> IsCourseExistsByName(string courseName);
+
+        Task<CourseReadModel> GetCourseById(Guid id);
+        Task<IEnumerable<CourseReadModel>> SearchCourses(string searchPhrase);
     }
 }

@@ -5,6 +5,6 @@ namespace Learnix.Application.Queries.Course
 {
     public class SearchCourseByPhrase : IQuery<IEnumerable<CourseDto>>
     {
-
+        public string SearchPhrase { get; set; }
     }
 }

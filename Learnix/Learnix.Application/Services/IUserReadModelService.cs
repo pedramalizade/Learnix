@@ -1,7 +1,11 @@
-﻿namespace Learnix.Application.Services
+﻿using Learnix.Application.Models.UserManagement;
+
+namespace Learnix.Application.Services
 {
     public interface IUserReadModelService
     {
-        Task<bool> IdUserExistByEmail(string email);
+        Task<bool> IsUserExistByEmail(string email);
+        Task<UserReadModel> GetUserById(Guid id);
+        Task<IEnumerable<UserReadModel>> GetUsers();
     }
 }

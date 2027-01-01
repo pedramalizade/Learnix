@@ -1,13 +1,21 @@
 ﻿using Learnix.Application.Dtos;
+using Learnix.Application.Services;
 using LearnixWithDDD.Shared.Abstraction.Queries;
 
 namespace Learnix.Application.Queries.Course.Handlers
 {
     public class GetCourseByIdHandler : IQueryHandler<GetCourseById, CourseDto>
     {
-        public Task<CourseDto> HandleAsync(GetCourseById query)
+        private readonly ICourseReadModelService _courseReadModelService;
+
+        public GetCourseByIdHandler(ICourseReadModelService courseReadModelService)
         {
-            throw new NotImplementedException();
+            _courseReadModelService = courseReadModelService;
+        }
+
+        public async Task<CourseDto> HandleAsync(GetCourseById query)
+        {
+            return (await _courseReadModelService.GetCourseById(query.CourseId)).ToDto();
         }
     }
 }
